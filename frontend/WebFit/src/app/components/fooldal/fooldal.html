@@ -1,0 +1,380 @@
+<div id="videoTarolo">
+    <!-- Promo videó autoplay -->
+    <video muted loop playsinline class="bg-lg-video w-100 h-100">
+        <source src="21.mp4" type="video/mp4">
+    </video>
+
+    <!-- Nagy képernyőn szövegek a videón tároló -->
+    <div class="position-absolute top-0 start-0 
+        w-100 h-100 d-none d-lg-flex
+        flex-column justify-content-center">
+    
+        <!-- Üdvözlő szöveg -->
+        <h1 class="ms-0 ms-lg-5 mb-4 mb-lg-5
+            align-self-start text-start
+            text-primary" id="udvozollek">
+    
+            <b>Üdvözöllek <br> a WebFit oldalán!</b>
+        </h1>
+    
+        <!-- Promo szöveg -->
+        <h2 class="me-0 me-lg-5 mt-4 mt-lg-5
+            align-self-end text-end
+            text-primary" id="promo">
+    
+            Ez a promo szöveg!<br>
+            Gyere, eddz nálam, töltsd ki a
+            <a href="#kerdoiv">kérdőívet</a>!
+        </h2>
+    
+    </div>
+    
+    <!-- Kis képernyőn üdvözlő szöveg a videón -->
+    <div class="position-absolute top-0 start-0 w-100 h-100
+        d-lg-none d-flex flex-column justify-content-center
+        align-items-center text-center">
+
+        <h1 class="text-primary mb-0" id="udvozollekMobil">
+            <b>Üdvözöllek <br> a WebFit oldalán!</b>
+        </h1>
+
+    </div>
+</div>
+
+<!-- Kis képernyőn promo szöveg a videó alatt -->
+<div class="d-lg-none text-center mt-2">
+
+    <h2 class="text-primary" id="promoMobil">
+        Ez a promo szöveg!<br>
+        Gyere, eddz nálam, töltsd ki a
+        <a href="#kerdoiv">kérdőívet</a>!
+    </h2>
+
+</div>
+    
+<!-- Bemutatkozó rész -->
+<div class="container-fluid mb-4">
+
+    <h1 class="text-center mt-4 mb-4">
+        Bemutatkozó szöveg
+    </h1>
+
+    <div class="row justify-content-center">
+
+        <!-- Bemutatkozó szöveg -->
+        <div class="col-12 col-lg-7 mb-0 mb-lg-2" style="text-align: justify;">
+            <p>
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                Lorem Ipsum has been the industry's standard dummy text ever since 1966,
+                when designers at Letraset and James Mosley, the librarian at St Bride Printing
+                Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets.
+            </p>
+
+            <p>
+                It has survived not only many decades, but also the leap into electronic typesetting,
+                remaining essentially unchanged. It was popularised thanks to these sheets
+                and more recently with desktop publishing software like Aldus PageMaker
+                and Microsoft Word including versions of Lorem Ipsum.
+            </p>
+
+            <p>
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                Lorem Ipsum has been the industry's standard dummy text ever since 1966,
+                when designers at Letraset and James Mosley, the librarian at St Bride Printing
+                Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets.
+            </p>
+
+            <p>
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                Lorem Ipsum has been the industry's standard dummy text ever since 1966,
+                when designers at Letraset and James Mosley, the librarian at St Bride Printing
+                Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets.
+            </p>
+        </div>
+
+        <!-- Bemutatkozó kép -->
+        <div class="col-8 col-lg-4 text-center" id="bemutatkozoKep">
+            <img src="images.jpg" alt="Bemutatkozó kép" class="img-fluid">
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Sikersztorik rész -->
+
+<h1 class="text-center mt-5 mb-5">
+    Sikersztorik
+</h1>
+
+<div id="sikersztorik" class="carousel slide d-none d-lg-block" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+        <!-- Az első három elem ami alapértelmezettként látszik -->
+        <div class="carousel-item active">
+            <div class="row text-center g-0">
+                <div class="col-lg-4">
+                    <div class="card mx-auto" style="width: 80%;">
+                        <img src="carousel kep1.jpg" class="card-img-top" alt="Alany 1">
+                        <div class="card-body">
+                            <p class="card-text">Zoli aki 5 hónap alatt veszített 10 kg-ot</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card mx-auto" style="width: 80%;">
+                        <img src="carousel kep2.jpg" class="card-img-top" alt="Alany 2">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card's
+                                content.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card mx-auto" style="width: 80%;">
+                        <img src="carousel kep3.jpeg" class="card-img-top" alt="Alany 3">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card's
+                                content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- A további három elem ami lapozásra látszódik -->
+        <div class="carousel-item">
+            <div class="row text-center g-0">
+                <div class="col-lg-4">
+                    <div class="card mx-auto" style="width: 80%;">
+                        <img src="carousel kep4.jpg" class="card-img-top" alt="Alany 4">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card's
+                                content.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card mx-auto" style="width: 80%;">
+                        <img src="carousel kep1.jpg" class="card-img-top" alt="Alany 5">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card's
+                                content.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card mx-auto" style="width: 80%;">
+                        <img src="carousel kep6.jpg" class="card-img-top" alt="Alany 6">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card's
+                                content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- A képgaléria vezérlő gombjai -->
+    <button class="carousel-control-prev opacity-100 " type="button" data-bs-target="#sikersztorik" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Előző</span>
+    </button>
+
+    <button class="carousel-control-next opacity-100" type="button" data-bs-target="#sikersztorik" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Következő</span>
+    </button>
+</div>
+
+<!-- Kis képernyőn sikersztorik rész -->
+<div id="sikersztorikMobil" class="carousel slide d-lg-none" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+        <!-- Első személy -->
+        <div class="carousel-item active">
+            <div class="card mx-auto" style="width: 90%;">
+                <img src="carousel kep1.jpg" class="card-img-top" alt="Alany 1">
+                <div class="card-body text-center">
+                    <p class="card-text">Zoli aki 5 hónap alatt vesztett 10 kg-ot</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Második személy -->
+        <div class="carousel-item">
+            <div class="card mx-auto" style="width: 90%;">
+                <img src="carousel kep2.jpg" class="card-img-top" alt="Alany 2">
+                <div class="card-body text-center">
+                    <p class="card-text">Második sikertörténet leírása.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Harmadik személy -->
+        <div class="carousel-item">
+            <div class="card mx-auto" style="width: 90%;">
+                <img src="carousel kep3.jpeg" class="card-img-top" alt="Alany 3">
+                <div class="card-body text-center">
+                    <p class="card-text">Harmadik sikertörténet leírása.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Negyedik személy -->
+        <div class="carousel-item">
+            <div class="card mx-auto" style="width: 90%;">
+                <img src="carousel kep4.jpg" class="card-img-top" alt="Alany 4">
+                <div class="card-body text-center">
+                    <p class="card-text">Negyedik sikertörténet leírása.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ötödik személy -->
+        <div class="carousel-item">
+            <div class="card mx-auto" style="width: 90%;">
+                <img src="carousel kep1.jpg" class="card-img-top" alt="Alany 5">
+                <div class="card-body text-center">
+                    <p class="card-text">Ötödik sikertörténet leírása.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hatodik személy -->
+        <div class="carousel-item">
+            <div class="card mx-auto" style="width: 90%;">
+                <img src="carousel kep6.jpg" class="card-img-top" alt="Alany 6">
+                <div class="card-body text-center">
+                    <p class="card-text">Hatodik sikertörténet leírása.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- A kis képernyős képgaléria vezérlő gombjai -->
+    <button class="carousel-control-prev opacity-100" type="button" data-bs-target="#sikersztorikMobil" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Előző</span>
+    </button>
+
+    <button class="carousel-control-next opacity-100" type="button" data-bs-target="#sikersztorikMobil" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Következő</span>
+    </button>
+</div>
+
+
+<!-- Top csomgok rész -->
+<h1 class="text-center mt-4 mb-4">
+    Top csomagok
+</h1>
+
+<!-- Csomagok tároló -->
+<div class="row text-center g-0 mb-4">
+
+    <!-- Első top csomag (férfi szálkásítás)-->
+    <div class="col-12 col-lg-6 mb-3">
+
+        <div class="card mx-auto" style="width: 30%">
+            <img src="carousel kep2.jpg" class="card-img-top" alt="Szálkásítás férfiaknak">
+            <div class="card-body">
+                <h5 class="card-title">Szálkásítás férfiaknak</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s
+                    content.</p>
+                <a href="#" class="btn btn-primary">Kosárba teszem!</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Második top csomag (férfi tömegelés) -->
+    <div class="col-12 col-lg-6 mb-3">
+
+        <div class="card mx-auto" style="width: 30%;">
+            <img src="carousel kep2.jpg" class="card-img-top" alt="Izomtömeg-növelés férfiaknak">
+            <div class="card-body">
+                <h5 class="card-title">Izomtömeg-növelés férfiaknak</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s
+                    content.</p>
+                <a href="#" class="btn btn-primary">Kosárba teszem!</a>
+            </div>
+        </div>
+        
+    </div>
+
+</div>
+
+<div class="row text-center g-0">
+
+    <!-- Harmadik top csomag (nő szálkásítás) -->
+    <div class="col-12 col-lg-6 mb-3">
+
+        <div class="card mx-auto" style="width: 30%;">
+            <img src="carousel kep2.jpg" class="card-img-top" alt="Szálkásítás nőknek">
+            <div class="card-body">
+                <h5 class="card-title">Szálkásítás nőknek</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s
+                    content.</p>
+                <a href="#" class="btn btn-primary">Kosárba teszem!</a>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Negyedik top csomag (nő tömegelés) -->
+    <div class="col-12 col-lg-6 mb-3">
+
+        <div class="card mx-auto" style="width: 30%;">
+            <img src="carousel kep2.jpg" class="card-img-top" alt="Izomtömeg-növelés nőknek">
+            <div class="card-body">
+                <h5 class="card-title">Izomtömeg-növelés nőknek</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s
+                    content.</p>
+                <a href="#" class="btn btn-primary">Kosárba teszem!</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Kérdőív rész -->
+<h2 class="text-center mt-4 mb-4" id="kerdoiv"> 
+    Kérdőív
+</h2>
+
+<div class="row">
+    <div class="col-lg-1"></div>
+
+    <div class="col-lg-6 mt-lg-4">
+            <p>
+                Töltsd ki a kérdőívet, hogy megtaláld amit keresel.
+                <br>
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                Lorem Ipsum has been the industry's standard dummy text ever since 1966,
+                when designers at Letraset and James
+            </p>
+    </div>
+
+    <div class="col-lg-5 text-center mt-lg-4">
+        <a routerLink="kerdoiv" class="btn btn-primary btn-lg w-50 py-2 py-lg-4">Kérdőív kitöltése 😎</a>
+    </div>
+</div>
+
+<div class="row text-end mt-4">
+    <div class="col-12">
+        <a href="#videoTarolo" class="btn btn-primary">Vissza az oldal tetejére</a>
+    </div>
+</div>

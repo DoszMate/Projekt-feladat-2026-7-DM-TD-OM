@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
-import { RouterOutlet } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterOutlet, RouterLinkActive, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, MatIcon],
+  imports: [RouterOutlet, MatIconModule, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

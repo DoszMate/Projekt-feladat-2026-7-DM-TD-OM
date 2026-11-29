@@ -11,55 +11,7 @@
     width: 80px;
 }
 
-#aktivNavGomb {
+.aktivNavGomb {
     background-color: rgb(77, 153, 219);
-}
-
-/* Videó tároló */
-#videoTarolo {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-}
-
-/* Videó formázása */
-.bg-video {
-    display: block;
-    width: 100%;
-    height: clamp(220px, 100vh, 800px);
-    object-fit: cover;
-}
-
-/* Üdvözöllek szöveg*/
-#udvozollek{
-    max-width: 35%; 
-    font-size: 3rem;
-    z-index: 2;
-}
-
-/* Promo szöveg*/
-#promo {
-    max-width: 45%;
-    font-size: 1.25rem;
-    z-index: 2;
-}
-
-#promokep {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Maga a kép formázása */
-#promokep img {
-    border-radius: 12px;
-    border: 3px solid rgb(77, 153, 219); /* Az aktív gombod kék színe */
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Finom kiemelkedés, ha ráviszik az egeret */
-#promokep img:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 35px rgba(77, 153, 219, 0.35);
+    border-radius: 5px;
 }
