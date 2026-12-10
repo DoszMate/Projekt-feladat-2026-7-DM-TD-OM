@@ -85,6 +85,10 @@ CREATE TABLE `rendeles` (
   `rendeles_ideje` timestamp NOT NULL DEFAULT current_timestamp(),
   `felhasznalo_id` int(20) NOT NULL,
   `fizetett_ar` int(10) NOT NULL,
+  `fizetes_statusz` varchar(20) NOT NULL DEFAULT 'fuggoben',
+  `afa_kulcs` varchar(10) NOT NULL,
+  `szamla_statusz` varchar(20) NOT NULL DEFAULT 'nem_keszult',
+  `szamla_sorszam` varchar(50) DEFAULT NULL UNIQUE,
 
   CONSTRAINT `fk_rendeles_vendegek`
   FOREIGN KEY (`felhasznalo_id`)
