@@ -1,0 +1,122 @@
+.login-section {
+  min-height: 650px;
+  background: linear-gradient(135deg, #173b59, #367eae);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 15px;
+}
+
+.login-card {
+  background-color: white;
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.login-card h1 {
+  color: #398dcc;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.login-card h2 {
+  color: #203d56;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.login-card p {
+  color: #687887;
+}
+
+.login-card .form-label {
+  display: block;
+  text-align: left;
+  color: #203d56;
+  font-weight: 600;
+}
+
+.login-card .form-control {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd9e5;
+}
+
+.login-card .form-control:focus {
+  border-color: #559bd5;
+  box-shadow: 0 0 8px rgba(85, 155, 213, 0.4);
+}
+
+.login-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #559bd5;
+  color: white;
+  font-weight: 700;
+  border-radius: 8px;
+  margin-top: 10px;
+  transition: 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: #287bb9;
+  color: white;
+  box-shadow: 0 5px 18px rgba(40, 123, 185, 0.5);
+}
+
+.register-text {
+  margin-top: 25px;
+}
+
+.register-text a {
+  color: #398dcc;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-text a:hover {
+  text-decoration: underline;
+}
+
+
+
+/* REGISZTRÁCIÓ */
+
+.login-card {
+  max-width: 550px;
+}
+
+.login-card h2 {
+  margin-bottom: 15px;
+}
+
+.login-card .form-control,
+.login-card .form-select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd9e5;
+}
+
+.login-card .form-control:focus,
+.login-card .form-select:focus {
+  border-color: #559bd5;
+  box-shadow: 0 0 8px rgba(85, 155, 213, 0.4);
+}
+
+.register-link {
+  background: none;
+  border: none;
+  color: #398dcc;
+  font-weight: 700;
+  padding: 0;
+  cursor: pointer;
+}
+
+.register-link:hover {
+  color: #1d6398;
+  text-decoration: underline;
+}

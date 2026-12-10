@@ -1,0 +1,92 @@
+<div class="fizetes-oldal">
+
+  <div class="container py-5">
+
+    @if (!rendelesSikeres) {
+
+    <h1 class="oldal-cim">Fizetés</h1>
+
+    <p class="oldal-leiras">
+      Már csak egy lépés választ el a WebFit csomagodtól!
+    </p>
+
+    <div class="fizetes-tartalom">
+
+      <div class="adatok-doboz">
+
+        <h3>Számlázási adatok</h3>
+
+        <form #adatForm="ngForm">
+
+          <label>Teljes név</label>
+          <input type="text" class="form-control" [(ngModel)]="nev" name="nev" required>
+
+          <label>E-mail cím</label>
+          <input type="email" class="form-control" [(ngModel)]="email" name="email" required email>
+
+          <label>Telefonszám</label>
+          <input type="tel" class="form-control" [(ngModel)]="telefonszam" name="telefonszam" required>
+
+          <label>Irányítószám</label>
+          <input type="text" class="form-control" [(ngModel)]="iranyitoszam" name="iranyitoszam" required>
+
+          <label>Város</label>
+          <input type="text" class="form-control" [(ngModel)]="varos" name="varos" required>
+
+          <label>Utca, házszám</label>
+          <input type="text" class="form-control" [(ngModel)]="cim" name="cim" required>
+        </form>
+
+      </div>
+
+      <div class="fizetesi-osszesito">
+
+        <h3>Rendelés összesítése</h3>
+
+        @for (csomag of csomagok; track $index) {
+        <div class="fizetesi-csomag">
+          <span>{{ csomag.cim }}</span>
+          <strong>{{ csomag.ar }} Ft</strong>
+        </div>
+        }
+
+        <div class="fizetesi-vege">
+          <span>Végösszeg:</span>
+          <strong>{{ vegosszeg }} Ft</strong>
+        </div>
+
+        <button class="rendeles-gomb" (click)="rendelesLeadasa()">
+          Rendelés leadása
+        </button>
+
+        <a routerLink="/kosar" class="vissza-gomb">
+          Vissza a kosárhoz
+        </a>
+
+      </div>
+
+    </div>
+
+    } @else {
+
+    <div class="sikeres-rendeles">
+
+      <h1>Sikeres rendelés!</h1>
+
+      <p>Köszönjük a vásárlást! A rendelésedet rögzítettük.</p>
+
+      <a routerLink="/" class="vissza-gomb">
+        Vissza a főoldalra
+      </a>
+
+      <a routerLink="/rendeleseim" class="rendelesek-megt">
+          Rendeléseim megekintése
+        </a>
+
+    </div>
+
+    }
+
+  </div>
+
+</div>

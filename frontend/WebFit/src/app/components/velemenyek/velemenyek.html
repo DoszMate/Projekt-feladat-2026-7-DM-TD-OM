@@ -1,3 +1,63 @@
-<h1 class="text-center mt-4 mb-4" id="velemenyek"> 
-    Vélemények
-</h1>
+<div class="velemenyek-oldal">
+
+  <div class="container py-5">
+
+    <h1 class="oldal-cim">Vendégeink véleményei</h1>
+
+    <p class="oldal-leiras">
+      Olvasd el, mit gondolnak azok, akik a WebFitet választották!
+    </p>
+
+    <div class="velemeny-iras">
+      <h3>Írd meg a véleményed!</h3>
+      <p>Oszd meg másokkal a WebFittel kapcsolatos tapasztalataidat!</p>
+
+      <div class="velemeny-input">
+        <label>Felhasználónév</label>
+        <input type="text" class="form-control" [(ngModel)]="felhasznalonev" name="felhasznalonev"
+          placeholder="Felhasználóneved..." required>
+
+        <label>Véleményed</label>
+        <textarea class="form-control" [(ngModel)]="velemenySzoveg" name="velemenySzoveg"
+          placeholder="Írd ide a véleményed..." rows="3" required></textarea>
+
+        <button class="btn btn-primary" (click)="velemenyKuldes()"
+          [disabled]="!felhasznalonev.trim() || !velemenySzoveg.trim()">
+          Vélemény elküldése
+        </button>
+      </div>
+    </div>
+
+    <div class="velemenyek-lista">
+
+      @for (velemeny of velemenyek; track velemeny.nev) {
+
+      <div class="velemeny-kartya">
+
+        <div class="velemeny-fejlec">
+          <div class="profil-ikon">
+            <mat-icon>person</mat-icon>
+          </div>
+
+          <h4>{{ velemeny.nev }}</h4>
+        </div>
+
+        <div class="csillagok">
+          @for (csillag of [1, 2, 3, 4, 5]; track csillag) {
+          <mat-icon [class.aktiv-csillag]="csillag <= velemeny.csillag">
+            star
+          </mat-icon>
+          }
+        </div>
+
+        <p>{{ velemeny.szoveg }}</p>
+
+      </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</div>

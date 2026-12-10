@@ -1,3 +1,114 @@
-<h1 class="text-center mt-4 mb-4" id="bejelentkezes"> 
-    Bejelentkezés
-</h1>
+<div class="login-section">
+
+  <div class="login-card">
+
+    @if (!showRegistration) {
+
+    <h1>WebFit</h1>
+    <h2>Bejelentkezés</h2>
+    <p>Üdvözlünk újra a WebFit oldalán!</p>
+
+    <form>
+      <div class="mb-3">
+        <label class="form-label">E-mail cím</label>
+        <input type="email" class="form-control" placeholder="pelda@email.com">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Jelszó</label>
+        <input type="password" class="form-control" placeholder="Jelszavad">
+      </div>
+
+      <button type="button" class="btn login-button" (click)="bejelentkezesSikeres()">
+        Bejelentkezés
+      </button>
+    </form>
+
+    <p class="register-text">
+      Még nincs fiókod?
+      <button type="button" class="register-link" (click)="showRegistration = true">
+        Regisztráció
+      </button>
+    </p>
+
+    } @else {
+
+    <h1>WebFit</h1>
+    <h2>Regisztráció</h2>
+    <p>Hozd létre saját WebFit fiókodat!</p>
+
+    <form>
+
+      <div class="mb-3">
+        <label class="form-label">Vezetéknév</label>
+        <input type="text" class="form-control" placeholder="Vezetéknév" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Keresztnév</label>
+        <input type="text" class="form-control" placeholder="Keresztnév" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Felhasználónév</label>
+        <input type="text" class="form-control" placeholder="Felhasználónév" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">E-mail cím</label>
+        <input type="email" class="form-control" placeholder="pelda@email.com" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Jelszó</label>
+        <input type="password" class="form-control" placeholder="Jelszó" required>
+      </div>
+
+
+      <div class="mb-3">
+        <label class="form-label">Jogkör</label>
+
+        <select class="form-select" (change)="onRoleChange($event)" required>
+
+          <option value="" selected disabled>
+            Válassz jogkört!
+          </option>
+
+          <option value="maganszemely">Magánszemély</option>
+          <option value="ceg">Cég</option>
+
+        </select>
+      </div>
+
+      <!-- Adóazonosító vagy adószám -->
+      @if (selectedRole === 'ceg') {
+
+      <div class="mb-3">
+        <label class="form-label">Adószám</label>
+        <input type="text" class="form-control" placeholder="Adószám" required>
+      </div>
+
+      }
+
+      <div class="mb-3">
+        <label class="form-label">Számlázási cím</label>
+        <textarea class="form-control" rows="3" placeholder="Irányítószám, város, utca, házszám" required></textarea>
+      </div>
+
+      <button type="button" class="btn login-button" (click)="bejelentkezesSikeres()">
+        Regisztráció
+      </button>
+    </form>
+
+    <p class="register-text">
+      Már van fiókod?
+      <button type="button" class="register-link" (click)="showRegistration = false">
+        Bejelentkezés
+      </button>
+    </p>
+
+    }
+
+  </div>
+
+</div>

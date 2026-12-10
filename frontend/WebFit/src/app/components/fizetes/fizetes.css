@@ -1,0 +1,121 @@
+.fizetes-oldal {
+  min-height: 80vh;
+  background-color: #f5faff;
+  padding-bottom: 40px;
+}
+
+.oldal-cim {
+  text-align: center;
+  color: #397da8;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.oldal-leiras {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.fizetes-tartalom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.adatok-doboz {
+  flex: 2 1 350px;
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.adatok-doboz h3,
+.fizetesi-osszesito h3 {
+  color: #174b6b;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.adatok-doboz label {
+  display: block;
+  color: #397da8;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+.adatok-doboz input {
+  padding: 12px;
+  border: 1px solid #d5e8f5;
+  border-radius: 8px;
+}
+
+.fizetesi-osszesito {
+  flex: 1 1 280px;
+  background-color: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.fizetesi-csomag,
+.fizetesi-vege {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+  color: #397da8;
+}
+
+.fizetesi-vege {
+  border-top: 1px solid #d5e8f5;
+  padding-top: 18px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.rendeles-gomb {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background-color: #a9d8f5;
+  color: #174b6b;
+  font-weight: bold;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.rendeles-gomb:hover {
+  background-color: #82bde5;
+}
+
+.rendelesek-megt,
+.vissza-gomb {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  color: #397da8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.sikeres-rendeles {
+  text-align: center;
+  background-color: white;
+  padding: 60px 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sikeres-rendeles h1 {
+  color: #397da8;
+  font-weight: bold;
+}
+
+.sikeres-rendeles p {
+  color: #666;
+  margin: 20px 0;
+}

@@ -5,32 +5,42 @@
         <!-- Logo és főoldal -->
         <div class="d-flex align-items-center">
             <img src="logo.jpg" alt="Logo" id="logoKep" class="me-4">
-            <a class="navbar-brand text-primary-emphasis px-3 rounded" routerLink="/" routerLinkActive="aktivNavGomb" [routerLinkActiveOptions]="{exact: true}" >WebFit</a>
+            <a class="navbar-brand text-primary-emphasis px-3 rounded" routerLink="/" routerLinkActive="aktivNavGomb"
+                [routerLinkActiveOptions]="{exact: true}">WebFit</a>
         </div>
 
-        <!-- Hamburger menü gombja-->
-        <button class="navbar-toggler" 
-            type="button" 
-            data-bs-toggle="collapse" 
-            data-bs-target="#navbarNav"
-            aria-controls="navbarNav" 
-            aria-expanded="false" 
-            aria-label="Navigáció megnyitása">
+        <!-- Hamburger menü gombja bootstrap-->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Navigáció megnyitása">
             <span class="navbar-toggler-icon"></span>
         </button>
-        
+
         <!-- Összecsukandó navigációs elemek -->
         <div class="collapse navbar-collapse justify-content-lg-end" id="navbarNav">
 
             <ul class="navbar-nav align-items-center me-lg-4">
 
+                @if (!beVanJelentkezve) {
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="bejelentkezes" routerLinkActive="aktivNavGomb">🚪 Bejelentkezés</a>
+                    <a class="nav-link" routerLink="bejelentkezes">
+                        🚪 Bejelentkezés
+                    </a>
+                </li>
+                }
+
+                @if (beVanJelentkezve) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="rendeleseim">
+                        🛍️ Rendeléseim
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="rendeleseim" routerLinkActive="aktivNavGomb">🛍️ Rendeléseim</a>
+                    <a class="nav-link" (click)="kijelentkezes()" style="cursor: pointer;">
+                        🚪 Kijelentkezés
+                    </a>
                 </li>
+                }
 
                 <li class="nav-item">
                     <a class="nav-link" routerLink="csomagok" routerLinkActive="aktivNavGomb">📦 Csomagok</a>
@@ -55,8 +65,34 @@
 
 <router-outlet></router-outlet>
 
+@if (kilepesMegerositese) {
+  <div class="kilepes-hatter">
+
+    <div class="kilepes-ablak">
+
+      <h3>Kijelentkezés</h3>
+
+      <p>Biztosan ki szeretnél jelentkezni a WebFit fiókodból?</p>
+
+      <div class="kilepes-gombok">
+
+        <button class="megse-gomb" (click)="megse()">
+          Mégsem
+        </button>
+
+        <button class="kilep-gomb" (click)="kijelentkezesMegerositve()">
+          Igen, kijelentkezem
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+}
+
 <!-- Lábléc -->
-<footer class="py-4 my-4 border-top bg-secondary">
+<footer class="bg-secondary">
     <p class="text-center mb-0" style="color: rgb(27, 27, 27);">
         © 2022-2027 - Dózsa - Minden jog fenntartva<br>Készítették: Doszpod Máté, Tapolcsányi Dorottya, Orsós Martin
     </p>

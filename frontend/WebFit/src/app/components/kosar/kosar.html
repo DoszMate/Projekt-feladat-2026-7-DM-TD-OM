@@ -1,3 +1,74 @@
-<h1 class="text-center mt-4 mb-4" id="kosar"> 
-    Kosár
-</h1>
+<div class="kosar-oldal">
+  <div class="container">
+
+    <h1 class="kosar-cim">Kosaram</h1>
+
+    <p class="kosar-leiras">
+      Itt találod a kiválasztott WebFit csomagjaidat.
+    </p>
+
+    @if (csomagok.length === 0) {
+
+    <div class="ures-kosar">
+      <h2>A kosarad jelenleg üres!</h2>
+
+      <p>Válassz egy számodra megfelelő edzéscsomagot!</p>
+
+      <a routerLink="/csomagok" class="vasarlas-gomb">
+        Csomagok megtekintése
+      </a>
+    </div>
+
+    } @else {
+
+    <div class="kosar-tartalom">
+
+      <div class="kosar-lista">
+
+        @for (csomag of csomagok; track $index) {
+
+        <div class="kosar-elem">
+
+          <img [src]="'/' + csomag.kep" [alt]="csomag.cim" class="kosar-kep">
+
+          <div class="kosar-adatok">
+            <h3>{{ csomag.cim }}</h3>
+            <p>{{ csomag.ar }} Ft</p>
+          </div>
+
+          <button class="torles-gomb" (click)="torles($index)" title="Eltávolítás a kosárból">
+            Törlés
+          </button>
+
+        </div>
+
+        }
+
+      </div>
+
+      <div class="vegosszeg-doboz">
+
+        <h3>Összesítés</h3>
+
+        <div class="vegosszeg-sor">
+          <span>Csomagok száma:</span>
+          <strong>{{ csomagok.length }} db</strong>
+        </div>
+
+        <div class="vegosszeg-sor vegosszeg">
+          <span>Végösszeg:</span>
+          <strong>{{ vegosszeg }} Ft</strong>
+        </div>
+
+        <a routerLink="/fizetes" class="fizetes-gomb">
+          Tovább a fizetéshez
+        </a>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+</div>

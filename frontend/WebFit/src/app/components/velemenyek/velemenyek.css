@@ -1,0 +1,184 @@
+.velemenyek-oldal {
+  min-height: 80vh;
+  background-color: #f5faff;
+}
+
+.oldal-cim {
+  text-align: center;
+  color: #397da8;
+  font-size: 38px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.oldal-leiras {
+  text-align: center;
+  color: #666;
+  margin-bottom: 45px;
+  font-size: 17px;
+}
+
+.velemenyek-lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.velemeny-kartya {
+  flex: 1 1 280px;
+  max-width: 350px;
+  padding: 25px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.velemeny-kartya:hover {
+  transform: translateY(-5px);
+}
+
+.velemeny-fejlec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.profil-ikon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e3f2fd;
+  color: #397da8;
+  border-radius: 50%;
+}
+
+.velemeny-fejlec h4 {
+  color: #174b6b;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.csillagok {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 15px;
+  color: #c5c5c5;
+}
+
+.csillagok .aktiv-csillag {
+  color: #f5b942;
+}
+
+.velemeny-kartya p {
+  color: #666;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Véleményíró rész */
+.velemeny-iras {
+  margin-bottom: 30px;
+}
+
+.velemeny-iras h3 {
+  color: #174b6b;
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.velemeny-iras p {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* Beviteli mezők */
+.velemeny-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.velemeny-input label {
+  color: #174b6b;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.velemeny-input input,
+.velemeny-input textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5e0e9;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.velemeny-input input:focus,
+.velemeny-input textarea:focus {
+  border-color: #397da8;
+  box-shadow: 0 0 5px rgba(57, 125, 168, 0.2);
+}
+
+.velemeny-input textarea {
+  resize: vertical;
+}
+
+/* Küldés gomb */
+.velemeny-input button {
+  align-self: flex-start;
+  margin-top: 5px;
+  padding: 10px 20px;
+  background-color: #397da8;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.velemeny-input button:hover {
+  background-color: #285f83;
+}
+
+.velemeny-input button:disabled {
+  background-color: #a9c5d8;
+  cursor: not-allowed;
+}
+
+/* Reszponzív méretezés Flexbox segítségével */
+.velemenyek-oldal .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.velemenyek-lista {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.velemeny-kartya {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.velemeny-fejlec {
+  flex-wrap: wrap;
+}
+
+.velemeny-kartya p {
+  overflow-wrap: break-word;
+}

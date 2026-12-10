@@ -6,6 +6,7 @@ import { Rendeleseim } from './components/rendeleseim/rendeleseim';
 import { Csomagok } from './components/csomagok/csomagok';
 import { Velemenyek } from './components/velemenyek/velemenyek';
 import { Kosar } from './components/kosar/kosar';
+import { Fizetes } from './components/fizetes/fizetes';
 
 export const routes: Routes = [
     {path: "", component: Fooldal},
@@ -14,5 +15,6 @@ export const routes: Routes = [
     {path: "rendeleseim", component: Rendeleseim},
     {path: "csomagok", component: Csomagok},
     {path: "velemenyek", component: Velemenyek},
-    {path: "kosar", component: Kosar}
+    {path: "kosar", component: Kosar},
+    {path:'fizetes', component:Fizetes}
 ];

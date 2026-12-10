@@ -1,8 +1,7 @@
-/* You can add global styles to this file, and also import other style files */
-
 html, body { 
-    height: 100%; 
     font-size: 110%;
+    min-height: 100vh;
+    margin: 0;
 }
 
 body { 
@@ -11,3 +10,13 @@ body {
     background-color: rgb(220, 213, 213);
 }
 
+app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  margin-top: auto;
+  width: 100%;
+}

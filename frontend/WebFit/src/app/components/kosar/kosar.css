@@ -1,0 +1,147 @@
+.kosar-oldal {
+  min-height: 80vh;
+  padding: 60px 0;
+  background-color: #f5faff;
+}
+
+.kosar-cim {
+  text-align: center;
+  color: #397da8;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.kosar-leiras {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.kosar-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kosar-elem {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.kosar-kep {
+  width: 120px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.kosar-adatok {
+  flex: 1;
+}
+
+.kosar-adatok h3 {
+  color: #174b6b;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.kosar-adatok p {
+  color: #2874a6;
+  font-size: 19px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.torles-gomb {
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  background-color: #e3f2fd;
+  color: #397da8;
+  cursor: pointer;
+}
+
+.torles-gomb:hover {
+  background-color: #a9d8f5;
+}
+
+.vegosszeg-doboz {
+  margin-top: 30px;
+  margin-left: auto;
+  max-width: 400px;
+  padding: 25px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.vegosszeg-doboz h3 {
+  color: #174b6b;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.vegosszeg-sor {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #397da8;
+}
+
+.vegosszeg {
+  border-top: 1px solid #d5e8f5;
+  padding-top: 15px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.fizetes-gomb {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background-color: #a9d8f5;
+  color: #174b6b;
+  font-weight: bold;
+  margin-top: 10px;
+  text-align: center;
+  text-decoration: none
+}
+
+.ures-kosar {
+  text-align: center;
+  background-color: white;
+  padding: 50px 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ures-kosar h2 {
+  color: #397da8;
+  font-weight: bold;
+}
+
+.ures-kosar p {
+  color: #666;
+  margin: 15px 0 25px;
+}
+
+.vasarlas-gomb {
+  display: inline-block;
+  background-color: #a9d8f5;
+  color: #174b6b;
+  padding: 12px 25px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.vasarlas-gomb:hover {
+  background-color: #82bde5;
+}

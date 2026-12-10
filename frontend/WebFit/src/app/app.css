@@ -15,3 +15,69 @@
     background-color: rgb(77, 153, 219);
     border-radius: 5px;
 }
+
+.kilepes-hatter {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.kilepes-ablak {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.kilepes-ablak h3 {
+  color: rgb(15, 167, 243);
+  margin-bottom: 15px;
+}
+
+.kilepes-ablak p {
+  margin-bottom: 25px;
+}
+
+.kilepes-gombok {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.megse-gomb,
+.kilep-gomb {
+  border: none;
+  border-radius: 20px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.megse-gomb {
+  background-color: #eeeeee;
+  color: #333;
+}
+
+.kilep-gomb {
+  background-color: rgb(15, 167, 243);
+  color: white;
+}
+
+.megse-gomb:hover {
+  background-color: #dddddd;
+}
+
+.kilep-gomb:hover {
+  background-color:rgb(15, 167, 243);
+}

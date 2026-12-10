@@ -1,0 +1,179 @@
+
+.oldal-cim {
+  text-align: center;
+  font-size: 38px;
+  font-weight: bold;
+  color: #397da8;
+  margin-bottom: 10px;
+}
+
+.oldal-leiras {
+  text-align: center;
+  color: #666;
+  margin-bottom: 45px;
+}
+
+/* Szűrő */
+
+.szuro {
+  margin-bottom: 40px;
+}
+
+.szuro h4 {
+  margin-bottom: 18px;
+  color: #397da8;
+  font-weight: bold;
+}
+
+.chipek {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 15px;
+}
+
+.chip {
+  border: 1px solid #b5d9f2;
+  border-radius: 25px;
+  padding: 10px 22px;
+  background-color: white;
+  color: #397da8;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 15px;
+}
+
+.chip:hover {
+  background-color: #e3f2fd;
+}
+
+.chip.aktiv {
+  background-color: #a9d8f5;
+  border-color: #a9d8f5;
+  color: #174b6b;
+  font-weight: bold;
+}
+
+/* Csomagok */
+
+.csomagok {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+}
+
+.csomag {
+  width: 280px;
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.csomag:hover {
+  transform: translateY(-5px);
+}
+
+.csomag-kep {
+  width: 100%;
+  height: 220px;
+  flex-shrink: 0;
+}
+
+.csomag-kep img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.csomag-adatok {
+  padding: 20px;
+  text-align: center;
+  background-color: #e3f2fd;
+
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.csomag-adatok h4 {
+  color: #174b6b;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.csomag-adatok p {
+  color: #2874a6;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.ar-kosar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.ar-kosar p {
+  margin: 0;
+}
+
+.kosar-gomb {
+  background-color: #a8d8f0;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.kosar-gomb:hover {
+  background-color: #75bde0;
+  transform: scale(1.1);
+}
+
+.kosar-gomb mat-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.ar-kosar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ar-kosar p {
+  margin: 0;
+}
+
+.kosar-uzenet {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    background-color: #a9d8f5;
+    color: #174b6b;
+    padding: 18px 30px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}

@@ -1,3 +1,83 @@
-<h1 class="text-center mt-4 mb-4" id="csomagok"> 
-    Csomagok
-</h1>
+<div class="container py-5">
+
+    @if (uzenetLatszik) {
+    <div class="kosar-uzenet">
+        Hozzáadva a kosárhoz!
+    </div>
+    }
+
+    <h1 class="oldal-cim">Csomagjaink</h1>
+    <p class="oldal-leiras">
+        Válaszd ki a számodra legmegfelelőbb edzéscsomagot!
+    </p>
+
+    <!-- Szűrő -->
+    <div class="szuro">
+        <h4>Kategóriák</h4>
+
+        <div class="chipek">
+            <button class="chip" [class.aktiv]="kivalasztottKategoria === 'osszes'" (click)="szureskategoria('osszes')">
+                Összes
+            </button>
+
+            <button class="chip" [class.aktiv]="kivalasztottKategoria === 'kezdo'" (click)="szureskategoria('kezdo')">
+                Kezdő
+            </button>
+
+            <button class="chip" [class.aktiv]="kivalasztottKategoria === 'halado'" (click)="szureskategoria('halado')">
+                Haladó
+            </button>
+
+            <button class="chip" [class.aktiv]="kivalasztottKategoria === 'profi'" (click)="szureskategoria('profi')">
+                Profi
+            </button>
+        </div>
+
+        <div class="chipek">
+            <button class="chip" [class.aktiv]="kivalasztottNem === 'osszes'" (click)="szuresnem('osszes')">
+                Összes
+            </button>
+
+            <button class="chip" [class.aktiv]="kivalasztottNem === 'no'" (click)="szuresnem('no')">
+                Nőknek
+            </button>
+
+            <button class="chip" [class.aktiv]="kivalasztottNem === 'ferfi'" (click)="szuresnem('ferfi')">
+                Férfiaknak
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Csomagok -->
+    <div class="csomagok">
+
+        @for (csomag of szurtCsomagok; track csomag.cim) {
+
+        <div class="csomag">
+
+            <div class="csomag-kep">
+                <img [src]="csomag.kep" [alt]="csomag.cim">
+            </div>
+
+            <div class="csomag-adatok">
+                <h4>{{ csomag.cim }}</h4>
+
+                <div class="ar-kosar">
+                    <p>{{ csomag.ar }} Ft</p>
+
+
+
+                    <button class="kosar-gomb" (click)="kosarba(csomag)" title="Kosárba">
+                        <mat-icon>shopping_cart</mat-icon>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        }
+
+    </div>
+
+</div>
