@@ -3,8 +3,8 @@ START TRANSACTION;
 SET time_zone = "+00:00";
 
 CREATE DATABASE IF NOT EXISTS `webfit` 
-DEFAULT CHARACTER SET utf8 
-COLLATE utf8_hungarian_ci;
+DEFAULT CHARACTER SET utf8mb4 
+COLLATE utf8mb4_hungarian_ci;
 
 USE `webfit`;
 
@@ -16,9 +16,11 @@ CREATE TABLE `vendegek` (
   `email` varchar(60) NOT NULL UNIQUE,
   `jelszo` varchar(255) NOT NULL,
   `jogkor` varchar(20) NOT NULL,
-  `cim_szekhely` varchar(200) NOT NULL,
-  `adoszam_azonosito` varchar(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_hungarian_ci;
+  `ir_szam` varchar(10) NOT NULL,
+  `telepules` varchar(30) NOT NULL,
+  `utca_hazszam` varchar(50) NOT NULL, 
+  `adoszam_azonosito` varchar(20) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `edzestervek` (
   `edzesterv_tipusa` varchar(20) NOT NULL PRIMARY KEY,
@@ -29,7 +31,7 @@ CREATE TABLE `edzestervek` (
   `pentek` text DEFAULT NULL,
   `szombat` text DEFAULT NULL,
   `vasarnap` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_hungarian_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `etrend` (
   `etrend_tipusa` varchar(20) NOT NULL PRIMARY KEY,
@@ -40,20 +42,27 @@ CREATE TABLE `etrend` (
   `pentek` text DEFAULT NULL,
   `szombat` text DEFAULT NULL,
   `vasarnap` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_hungarian_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `velemenyek` (
   `velemeny_id` int(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `felhasznalo_id` int(20) DEFAULT NULL,
   `szerzo_nev` varchar(30) NOT NULL,
   `velemeny` text NOT NULL,
-  `velemeny_ideje` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_hungarian_ci;
+  `velemeny_ideje` timestamp NOT NULL DEFAULT current_timestamp(),
+
+  CONSTRAINT `fk_velemenyek_vendegek`
+  FOREIGN KEY (`felhasznalo_id`)
+  REFERENCES `vendegek`(`felhasznalo_id`)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `csomagok_kapcs` (
   `csomag_tipusa` varchar(20) NOT NULL PRIMARY KEY,
   `edzesterv_tipusa` varchar(20) NOT NULL UNIQUE,
   `etrend_tipusa` varchar(20) NOT NULL UNIQUE,
+  `aktualis_ar` int(10) NOT NULL,
 
   CONSTRAINT `fk_csomagok_kapcs_edzestervek`
   FOREIGN KEY (`edzesterv_tipusa`)
@@ -66,15 +75,16 @@ CREATE TABLE `csomagok_kapcs` (
   REFERENCES `etrend`(`etrend_tipusa`)
   ON DELETE RESTRICT
   ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_hungarian_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `rendeles` (
   `rendeles_id` int(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  `nem` tinyint(1) DEFAULT NULL,
-  `cel` tinyint(1) DEFAULT NULL,
+  `nem` varchar(15) NOT NULL,
+  `cel` varchar(15) NOT NULL,
   `csomag_tipusa` varchar(20) NOT NULL,
   `rendeles_ideje` timestamp NOT NULL DEFAULT current_timestamp(),
-  `felhasznalo_id` int(20) DEFAULT NULL,
+  `felhasznalo_id` int(20) NOT NULL,
+  `fizetett_ar` int(10) NOT NULL,
 
   CONSTRAINT `fk_rendeles_vendegek`
   FOREIGN KEY (`felhasznalo_id`)
@@ -87,13 +97,6 @@ CREATE TABLE `rendeles` (
   REFERENCES `csomagok_kapcs`(`csomag_tipusa`)
   ON DELETE RESTRICT 
   ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_hungarian_ci;
-
-ALTER TABLE `velemenyek`
-  ADD CONSTRAINT `fk_velemenyek_vendegek`
-  FOREIGN KEY (`felhasznalo_id`)
-  REFERENCES `vendegek`(`felhasznalo_id`)
-  ON DELETE SET NULL
-  ON UPDATE CASCADE;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 COMMIT;
