@@ -32,7 +32,8 @@ CREATE TABLE `edzestervek` (
   `csutortok` text DEFAULT NULL,
   `pentek` text DEFAULT NULL,
   `szombat` text DEFAULT NULL,
-  `vasarnap` text DEFAULT NULL
+  `vasarnap` text DEFAULT NULL,
+  `edzes_terv_leiras` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `etrendek` (
@@ -43,7 +44,8 @@ CREATE TABLE `etrendek` (
   `csutortok` text DEFAULT NULL,
   `pentek` text DEFAULT NULL,
   `szombat` text DEFAULT NULL,
-  `vasarnap` text DEFAULT NULL
+  `vasarnap` text DEFAULT NULL,
+  `etren_leiras` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `velemenyek` (
@@ -83,7 +85,7 @@ CREATE TABLE `rendelesek` (
   `nem` varchar(15) NOT NULL,
   `cel` varchar(15) NOT NULL,
   `csomag_tipusa` varchar(20) NOT NULL,
-  `csomag_leirasa` varchar(80) NOT NULL,
+  `csomag_leirasa` varchar(255) NOT NULL,
   `fizetett_ar` int(10) NOT NULL,
   `afa_kulcs` varchar(10) NOT NULL,
   `fizetes_statusz` varchar(20) NOT NULL DEFAULT 'fuggoben',
