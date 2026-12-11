@@ -1,0 +1,110 @@
+.rendeleseim-oldal {
+  min-height: 80vh;
+  background-color: #f5faff;
+  padding-bottom: 40px;
+}
+
+.oldal-cim {
+  text-align: center;
+  color: #397da8;
+  font-size: 38px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.oldal-leiras {
+  text-align: center;
+  color: #666;
+  font-size: 17px;
+  margin-bottom: 45px;
+}
+
+.rendelesek-listaja {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rendeles-kartya {
+  background-color: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.rendeles-fejlec {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid #d5e8f5;
+  padding-bottom: 20px;
+}
+
+.rendeles-fejlec h4 {
+  color: #174b6b;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.rendeles-fejlec p {
+  color: #777;
+  margin: 0;
+}
+
+.rendeles-allapot {
+  background-color: #e3f2fd;
+  color: #2874a6;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.rendeles-adatok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  padding: 20px 0;
+}
+
+.rendeles-adat {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rendeles-adat span {
+  color: #777;
+  font-size: 14px;
+}
+
+.rendeles-adat strong {
+  color: #174b6b;
+  font-size: 17px;
+}
+
+.rendeles-lablec {
+  border-top: 1px solid #d5e8f5;
+  padding-top: 15px;
+  color: #888;
+  font-size: 14px;
+}
+
+.ures-rendeles {
+  text-align: center;
+  background-color: white;
+  padding: 45px 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ures-rendeles h3 {
+  color: #397da8;
+  font-weight: bold;
+}
+
+.ures-rendeles p {
+  color: #666;
+  margin-top: 15px;
+}
