@@ -1,13 +1,28 @@
 const express = require("express");
 const cors = require("cors");
-const route = require("./routes/emberRoute");
+const webFitRoute = require("./routes/webFitRoutes");
+const webFitSeed = require("./seed/webFitSeed");
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
 app.use(cors());
-app.use("/", route);
+app.use("/", webFitRoute);
+
+
+//Az alap adatok betöltése
+const RUN_SEED = true;
+
+if (RUN_SEED) {
+  webFitSeed()
+    .then(() => console.log("Seed futtatva"))
+    .catch(err => console.error("Seed hiba:", err));
+}
+
+else {
+  console.log("Seed nem lett futtatva");
+}
 
 app.listen(PORT, ()=>{
     console.log("A szerver fut a http://localhost:" + PORT);

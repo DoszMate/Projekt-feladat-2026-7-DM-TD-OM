@@ -1,0 +1,127 @@
+const vendegekModel = require("../models/vendegekModel");
+
+const getEgyVendeg = async (req, res) => {
+    try {
+        const vendeg = await vendegekModel.getOneVendeg(req.params.id);
+
+        if (!vendeg) {
+            return res.status(404).json({ uzenet: "A vendég nem található!" });
+        }
+        
+        return res.status(200).json(vendeg);
+
+    } catch (error) {
+        console.error("Hiba a vendég lekérdezésekor:", error);
+        return res.status(500).json({ uzenet: "Szerverhiba történt." });
+    }
+}
+
+const postEgyVendeg = async (req,res) => {
+    try {
+        const { 
+            felhasznalonev, 
+            vezeteknev, 
+            keresztnev, 
+            email, 
+            jelszo, 
+            jogkor, 
+            ir_szam, 
+            telepules, 
+            utca_hazszam,
+            adoszam_azonosito 
+        } = req.body;
+
+        if (!felhasznalonev || 
+            !vezeteknev || 
+            !keresztnev || 
+            !email || 
+            !jelszo || 
+            jogkor === undefined || 
+            !ir_szam ||
+            !telepules ||
+            !utca_hazszam) {
+            return res.status(400).json({ uzenet: "Minden kötelező mezőt ki kell tölteni!" });
+        }
+
+        const ujVendeg = await vendegekModel.postOneVendeg(
+            felhasznalonev, 
+            vezeteknev, 
+            keresztnev, 
+            email, 
+            jelszo, 
+            jogkor, 
+            ir_szam, 
+            telepules, 
+            utca_hazszam, 
+            adoszam_azonosito || null
+        );
+
+        return res.status(201).json({ uzenet: "Sikeres regisztráció!", adatok: ujVendeg });
+
+    } catch (error) {
+        console.error("Hiba az új vendég létrehozásakor: ", error);
+        return res.status(500).json({ uzenet: "Szerverhiba történt a mentés során." });
+    }
+
+}
+
+const modifyEgyVendeg = async (req, res) => {
+    try {
+        const azon = req.params.id;
+        const { 
+            felhasznalonev, 
+            vezeteknev, 
+            keresztnev, 
+            email, 
+            jelszo, 
+            jogkor, 
+            ir_szam, 
+            telepules, 
+            utca_hazszam,
+            adoszam_azonosito 
+        } = req.body;
+
+        if (!felhasznalonev || 
+            !vezeteknev || 
+            !keresztnev || 
+            !email || 
+            !jelszo || 
+            jogkor === undefined || 
+            !ir_szam ||
+            !telepules ||
+            !utca_hazszam) {
+            return res.status(400).json({ uzenet: "Minden kötelező mezőt ki kell tölteni!" });
+        }
+
+        const modositottSorok = await vendegekModel.modifyOneVendeg(
+            azon,
+            felhasznalonev, 
+            vezeteknev, 
+            keresztnev, 
+            email, 
+            jelszo, 
+            jogkor, 
+            ir_szam, 
+            telepules, 
+            utca_hazszam, 
+            adoszam_azonosito || null
+        );
+
+        if (modositottSorok === 0) {
+            return res.status(404).json({ uzenet: "A módosítani kívánt vendég nem található!" });
+        }
+
+        return res.status(200).json({ uzenet: "A vendég adatai sikeresen módosítva!" });
+
+    } catch (error) {
+        console.error("Hiba a vendég adatainak módosításakor: ", error);
+        return res.status(500).json({ uzenet: "Szerverhiba történt a módosítás során." });
+    }
+
+}
+
+module.exports = {
+    getEgyVendeg,
+    postEgyVendeg,
+    modifyEgyVendeg
+}
