@@ -1,12 +1,14 @@
+DROP DATABASE IF EXISTS `WebFit`;
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-CREATE DATABASE IF NOT EXISTS `webfit` 
+CREATE DATABASE IF NOT EXISTS `WebFit` 
 DEFAULT CHARACTER SET utf8mb4 
 COLLATE utf8mb4_hungarian_ci;
 
-USE `webfit`;
+USE `WebFit`;
 
 CREATE TABLE `vendegek` (
   `felhasznalo_id` int(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -19,7 +21,7 @@ CREATE TABLE `vendegek` (
   `ir_szam` varchar(10) NOT NULL,
   `telepules` varchar(30) NOT NULL,
   `utca_hazszam` varchar(50) NOT NULL, 
-  `adoszam_azonosito` varchar(20) DEFAULT NULL
+  `adoszam` varchar(20) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `edzestervek` (
@@ -30,7 +32,8 @@ CREATE TABLE `edzestervek` (
   `csutortok` text DEFAULT NULL,
   `pentek` text DEFAULT NULL,
   `szombat` text DEFAULT NULL,
-  `vasarnap` text DEFAULT NULL
+  `vasarnap` text DEFAULT NULL,
+  `edzes_terv_leiras` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `etrendek` (
@@ -41,7 +44,8 @@ CREATE TABLE `etrendek` (
   `csutortok` text DEFAULT NULL,
   `pentek` text DEFAULT NULL,
   `szombat` text DEFAULT NULL,
-  `vasarnap` text DEFAULT NULL
+  `vasarnap` text DEFAULT NULL,
+  `etren_leiras` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `velemenyek` (
@@ -55,7 +59,6 @@ CREATE TABLE `velemenyek` (
   FOREIGN KEY (`felhasznalo_id`)
   REFERENCES `vendegek`(`felhasznalo_id`)
   ON DELETE SET NULL
-  ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `csomagok_kapcs` (
@@ -72,7 +75,7 @@ CREATE TABLE `csomagok_kapcs` (
   
   CONSTRAINT `fk_csomagok_kapcs_etrend`
   FOREIGN KEY (`etrend_tipusa`)
-  REFERENCES `etrend`(`etrend_tipusa`)
+  REFERENCES `etrendek`(`etrend_tipusa`)
   ON DELETE RESTRICT
   ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
@@ -82,25 +85,25 @@ CREATE TABLE `rendelesek` (
   `nem` varchar(15) NOT NULL,
   `cel` varchar(15) NOT NULL,
   `csomag_tipusa` varchar(20) NOT NULL,
-  `rendeles_ideje` timestamp NOT NULL DEFAULT current_timestamp(),
-  `felhasznalo_id` int(20) NOT NULL,
+  `csomag_leirasa` varchar(255) NOT NULL,
   `fizetett_ar` int(10) NOT NULL,
-  `fizetes_statusz` varchar(20) NOT NULL DEFAULT 'fuggoben',
   `afa_kulcs` varchar(10) NOT NULL,
+  `fizetes_statusz` varchar(20) NOT NULL DEFAULT 'fuggoben',
   `szamla_statusz` varchar(20) NOT NULL DEFAULT 'nem_keszult',
   `szamla_sorszam` varchar(50) DEFAULT NULL UNIQUE,
+  `rendeles_ideje` timestamp NOT NULL DEFAULT current_timestamp(),
+  `felhasznalo_id` int(20) NOT NULL,
 
   CONSTRAINT `fk_rendeles_vendegek`
   FOREIGN KEY (`felhasznalo_id`)
   REFERENCES `vendegek`(`felhasznalo_id`)
-  ON DELETE RESTRICT
-  ON UPDATE CASCADE,
+  ON DELETE RESTRICT,
 
   CONSTRAINT `fk_rendeles_csomagok_kapcs`
   FOREIGN KEY (`csomag_tipusa`)
   REFERENCES `csomagok_kapcs`(`csomag_tipusa`)
-  ON DELETE RESTRICT 
-  ON UPDATE CASCADE
+  ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 COMMIT;
+

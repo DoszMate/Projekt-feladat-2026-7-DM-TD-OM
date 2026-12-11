@@ -11,8 +11,8 @@ async function getOneVendeg(id) {
 
 
 // Egy új vendég adatainak feltöltése
-async function postOneVendeg(felhasznalonev, vezeteknev, keresztnev, email, jelszo, jogkor, ir_szam, telepules, utca_hazszam,  adoszam_azonosito) {
-    const sqlScriptPost = "INSERT INTO vendegek (felhasznalonev, vezeteknev, keresztnev, email, jelszo, jogkor, ir_szam, telepules, utca_hazszam, adoszam_azonosito) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+async function postOneVendeg(felhasznalonev, vezeteknev, keresztnev, email, jelszo, jogkor, ir_szam, telepules, utca_hazszam,  adoszam) {
+    const sqlScriptPost = "INSERT INTO vendegek (felhasznalonev, vezeteknev, keresztnev, email, jelszo, jogkor, ir_szam, telepules, utca_hazszam, adoszam) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     const [result] = await webFitAdatbazis.promise().query(sqlScriptPost, [
         felhasznalonev,
@@ -24,7 +24,7 @@ async function postOneVendeg(felhasznalonev, vezeteknev, keresztnev, email, jels
         ir_szam,
         telepules,
         utca_hazszam,
-        adoszam_azonosito
+        adoszam
     ]);
 
     return result.info;
@@ -32,8 +32,8 @@ async function postOneVendeg(felhasznalonev, vezeteknev, keresztnev, email, jels
 
 
 // Egy vendég adatainak módosítása
-async function modifyOneVendeg(felhasznalo_id, felhasznalonev, vezeteknev, keresztnev, email, jelszo, jogkor, ir_szam, telepules, utca_hazszam, adoszam_azonosito) {
-    const sqlScriptPut = "UPDATE vendegek SET felhasznalonev = ?, vezeteknev = ?, keresztnev = ?, email = ?, jelszo = ?, jogkor = ?, ir_szam = ?, telepules = ?, utca_hazszam = ?, adoszam_azonosito = ? WHERE felhasznalo_id = ?";
+async function modifyOneVendeg(felhasznalo_id, felhasznalonev, vezeteknev, keresztnev, email, jelszo, jogkor, ir_szam, telepules, utca_hazszam, adoszam) {
+    const sqlScriptPut = "UPDATE vendegek SET felhasznalonev = ?, vezeteknev = ?, keresztnev = ?, email = ?, jelszo = ?, jogkor = ?, ir_szam = ?, telepules = ?, utca_hazszam = ?, adoszam = ? WHERE felhasznalo_id = ?";
 
     const [result] = await webFitAdatbazis.promise().query(sqlScriptPut, [
         felhasznalonev,
@@ -45,7 +45,7 @@ async function modifyOneVendeg(felhasznalo_id, felhasznalonev, vezeteknev, keres
         ir_szam, 
         telepules, 
         utca_hazszam,
-        adoszam_azonosito,
+        adoszam,
         felhasznalo_id
     ]);
 

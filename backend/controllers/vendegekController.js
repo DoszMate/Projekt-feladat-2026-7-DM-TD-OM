@@ -28,7 +28,7 @@ const postEgyVendeg = async (req,res) => {
             ir_szam, 
             telepules, 
             utca_hazszam,
-            adoszam_azonosito 
+            adoszam 
         } = req.body;
 
         if (!felhasznalonev || 
@@ -53,7 +53,7 @@ const postEgyVendeg = async (req,res) => {
             ir_szam, 
             telepules, 
             utca_hazszam, 
-            adoszam_azonosito || null
+            adoszam || null
         );
 
         return res.status(201).json({ uzenet: "Sikeres regisztráció!", adatok: ujVendeg });
@@ -78,7 +78,7 @@ const modifyEgyVendeg = async (req, res) => {
             ir_szam, 
             telepules, 
             utca_hazszam,
-            adoszam_azonosito 
+            adoszam 
         } = req.body;
 
         if (!felhasznalonev || 
@@ -104,7 +104,7 @@ const modifyEgyVendeg = async (req, res) => {
             ir_szam, 
             telepules, 
             utca_hazszam, 
-            adoszam_azonosito || null
+            adoszam || null
         );
 
         if (modositottSorok === 0) {

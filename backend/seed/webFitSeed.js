@@ -22,10 +22,9 @@ async function webFitSeed() {
   try {
     
     // Adatok törlése a táblákból
-    await sqlLekerdezes("DELETE FROM csomagok_kapcs");
     await sqlLekerdezes("DELETE FROM rendelesek");
     await sqlLekerdezes("DELETE FROM velemenyek");
-
+    await sqlLekerdezes("DELETE FROM csomagok_kapcs");
     await sqlLekerdezes("DELETE FROM edzestervek");
     await sqlLekerdezes("DELETE FROM etrendek");
     await sqlLekerdezes("DELETE FROM vendegek");
@@ -38,7 +37,7 @@ async function webFitSeed() {
             "Zsolt",
             "tamasko.zsolt@gmail.com",
             "zsolti123",
-            0,
+            "magánszemély",
             "6237",
             "Kecel",
             "Tököly utca 37",
@@ -49,7 +48,7 @@ async function webFitSeed() {
     //A vendegek tábla feltöltése
     await sqlLekerdezes(
         `INSERT INTO vendegek
-        (felhasznalonev, vezeteknev, keresztnev, email, jelszo, jogkor, ir_szam, telepules, utca_hazszam, adoszam_azonosito) VALUES ?`,
+        (felhasznalonev, vezeteknev, keresztnev, email, jelszo, jogkor, ir_szam, telepules, utca_hazszam, adoszam) VALUES ?`,
         [vendegek]
     );
 
@@ -113,13 +112,14 @@ async function webFitSeed() {
         [
             "ferfi_hizos_2napos",
             "ferfi_hizos_2n_edz",
-            "ferfi_hizos_2n_etr"
+            "ferfi_hizos_2n_etr",
+            20000
         ]
     ];
 
     //A csomag_kapcs tábla feltöltése
     await sqlLekerdezes(
-        `INSERT INTO csomagok_kapcs (csomag_tipusa, edzesterv_tipusa, etrend_tipusa) VALUES ?`,
+        `INSERT INTO csomagok_kapcs (csomag_tipusa, edzesterv_tipusa, etrend_tipusa, aktualis_ar) VALUES ?`,
         [csomagok_kapcs]
     );
 
@@ -128,16 +128,21 @@ async function webFitSeed() {
     //Az rendelesek táblába a példa adatok megadása
     const rendelesek = [
         [
-            1,
-            0,
+            "férfi",
+            "tömegnövelés",
             "ferfi_hizos_2napos",
+            "férfi hízásos, tömegnövelős edzésterv és étrend 2 napra",
+            20000,
+            "27%",
+            "fuggoben",
+            "nem készült",
             felhasznaloId
         ]
     ];
 
     //A rendelesek tábla feltöltése
     await sqlLekerdezes(
-        `INSERT INTO rendelesek (nem, cel, csomag_tipusa, felhasznalo_id) VALUES ?`,
+        `INSERT INTO rendelesek (nem, cel, csomag_tipusa, csomag_leirasa, fizetett_ar, afa_kulcs, fizetes_statusz, szamla_statusz, felhasznalo_id) VALUES ?`,
         [rendelesek]
     );
 

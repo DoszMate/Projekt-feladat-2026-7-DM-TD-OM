@@ -12,7 +12,7 @@ app.use("/", webFitRoute);
 
 
 //Az alap adatok betöltése
-const RUN_SEED = true;
+const RUN_SEED = false;
 
 if (RUN_SEED) {
   webFitSeed()
