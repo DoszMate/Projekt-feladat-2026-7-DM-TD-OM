@@ -16,6 +16,30 @@ const getEgyVendeg = async (req, res) => {
     }
 }
 
+const bejelentkezes = async (req, res) => {
+    try {
+        const { email, jelszo } = req.body || {};
+
+        if (!email || !jelszo) {
+            return res.status(400).json({ uzenet: "Az email és a jelszó megadása kötelező!" });
+        }
+
+        const felhasznalo = await vendegekModel.loginVendeg(email, jelszo);
+
+        if (!felhasznalo) {
+            return res.status(401).json({ uzenet: "Hibás email cím vagy jelszó!" });
+        }
+
+        return res.status(200).json({
+            uzenet: "Sikeres bejelentkezés!",
+            adatok: felhasznalo // Ezt menti el az Angular AuthService-be (benne a felhasznalo_id-val)
+        });
+    } catch (error) {
+        console.error("Hiba bejelentkezéskor:", error);
+        return res.status(500).json({ uzenet: "Szerverhiba történt." });
+    }
+};
+
 const postEgyVendeg = async (req,res) => {
     try {
         const { 
@@ -29,7 +53,7 @@ const postEgyVendeg = async (req,res) => {
             telepules, 
             utca_hazszam,
             adoszam 
-        } = req.body;
+        } = req.body || {};
 
         if (!felhasznalonev || 
             !vezeteknev || 
@@ -47,8 +71,8 @@ const postEgyVendeg = async (req,res) => {
             felhasznalonev, 
             vezeteknev, 
             keresztnev, 
-            email, 
-            jelszo, 
+            email,
+            jelszo,
             jogkor, 
             ir_szam, 
             telepules, 
@@ -56,7 +80,7 @@ const postEgyVendeg = async (req,res) => {
             adoszam || null
         );
 
-        return res.status(201).json({ uzenet: "Sikeres regisztráció!", adatok: ujVendeg });
+        return res.status(201).json({ uzenet: "Sikeres regisztráció!", "feltöltött adatok": ujVendeg });
 
     } catch (error) {
         console.error("Hiba az új vendég létrehozásakor: ", error);
@@ -122,6 +146,7 @@ const modifyEgyVendeg = async (req, res) => {
 
 module.exports = {
     getEgyVendeg,
+    bejelentkezes,
     postEgyVendeg,
     modifyEgyVendeg
 }
