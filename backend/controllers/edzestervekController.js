@@ -15,7 +15,7 @@ const getMindEdzestervek = async (req, res) => {
 // Egy konkrét edzésterv lekérdezése típus alapján
 const getEgyEdzesterv = async (req, res) => {
     try {
-        const edzesterv = await edzestervekModel.getOneEdzesterv(req.params.id);
+        const edzesterv = await edzestervekModel.getOneEdzesterv(req.params.tipus);
 
         if (!edzesterv) {
             return res.status(404).json({ uzenet: "Az edzésterv nem található!" });

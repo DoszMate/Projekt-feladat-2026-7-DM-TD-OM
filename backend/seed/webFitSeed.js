@@ -91,7 +91,7 @@ async function webFitSeed() {
 
     //A etrendek tábla feltöltése
     await sqlLekerdezes(
-        `INSERT INTO etrendek (etrend_tipusa, hetfo, kedd, szerda, csutortok, pentek, szombat, vasarnap, etren_leiras) VALUES ?`,
+        `INSERT INTO etrendek (etrend_tipusa, hetfo, kedd, szerda, csutortok, pentek, szombat, vasarnap, etrend_leiras) VALUES ?`,
         [etrendek]
     );
 

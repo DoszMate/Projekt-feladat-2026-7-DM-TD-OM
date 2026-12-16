@@ -25,7 +25,7 @@ CREATE TABLE `vendegek` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `edzestervek` (
-  `edzesterv_tipusa` varchar(20) NOT NULL PRIMARY KEY,
+  `edzesterv_tipusa` varchar(35) NOT NULL PRIMARY KEY,
   `hetfo` text DEFAULT NULL,
   `kedd` text DEFAULT NULL,
   `szerda` text DEFAULT NULL,
@@ -37,7 +37,7 @@ CREATE TABLE `edzestervek` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `etrendek` (
-  `etrend_tipusa` varchar(20) NOT NULL PRIMARY KEY,
+  `etrend_tipusa` varchar(35) NOT NULL PRIMARY KEY,
   `hetfo` text DEFAULT NULL,
   `kedd` text DEFAULT NULL,
   `szerda` text DEFAULT NULL,
@@ -62,9 +62,9 @@ CREATE TABLE `velemenyek` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `csomagok_kapcs` (
-  `csomag_tipusa` varchar(20) NOT NULL PRIMARY KEY,
-  `edzesterv_tipusa` varchar(20) NOT NULL UNIQUE,
-  `etrend_tipusa` varchar(20) NOT NULL UNIQUE,
+  `csomag_tipusa` varchar(35) NOT NULL PRIMARY KEY,
+  `edzesterv_tipusa` varchar(35) NOT NULL UNIQUE,
+  `etrend_tipusa` varchar(35) NOT NULL UNIQUE,
   `aktualis_ar` int(10) NOT NULL,
 
   CONSTRAINT `fk_csomagok_kapcs_edzestervek`
@@ -84,7 +84,7 @@ CREATE TABLE `rendelesek` (
   `rendeles_id` int(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `nem` varchar(15) NOT NULL,
   `cel` varchar(15) NOT NULL,
-  `csomag_tipusa` varchar(20) NOT NULL,
+  `csomag_tipusa` varchar(35) NOT NULL,
   `csomag_leirasa` varchar(255) NOT NULL,
   `fizetett_ar` int(10) NOT NULL,
   `afa_kulcs` varchar(10) NOT NULL,

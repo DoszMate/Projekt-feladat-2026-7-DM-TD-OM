@@ -3,6 +3,7 @@ const vendegekController = require("../controllers/vendegekController");
 const edzestervController = require("../controllers/edzestervekController");
 const etrendekController = require("../controllers/etrendekController");
 const velemenyekController = require("../controllers/velemenyekController");
+const csomagok_kapcsController = require("../controllers/csomagok_kapcsController");
 
 const router = express.Router();
 
@@ -21,7 +22,7 @@ router.get("/etrendek/leirasa",etrendekController.getMindEtrend);
 router.get("/etrendek/:tipus", etrendekController.getEgyEtrend);
 
 // Velemenyek
-router.get("/velemeny/:tipus", velemenyekController.getEgyVelemeny);
+router.get("/velemeny/mind", velemenyekController.getMindVelemeny);
 router.post("/velemeny/uj_velemeny", velemenyekController.postEgyVelemeny);
 
 // Csomagok_kapcs

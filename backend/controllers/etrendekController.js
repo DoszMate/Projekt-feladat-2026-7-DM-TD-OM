@@ -15,7 +15,7 @@ const getMindEtrend = async (req, res) => {
 // Egy konkrét étrend lekérdezése típus alapján
 const getEgyEtrend = async (req, res) => {
     try {
-        const etrend = await etrendekModel.getOneEtrend(req.params.id);
+        const etrend = await etrendekModel.getOneEtrend(req.params.tipus);
 
         if (!etrend) {
             return res.status(404).json({ uzenet: "Az étrend nem található!" });

@@ -18,16 +18,15 @@ const getMindVelemeny = async (req, res) => {
 
 const postEgyVelemeny = async (req, res) => {
     try {
-        const { felhasznalo_id, szerzo_nev, velemeny } = req.body || {};
+        const { felhasznalo_id, velemeny } = req.body || {};
 
-        if (!felhasznalo_id || !szerzo_nev || !velemeny) {
-            return res.status(400).json({ uzenet: "Minden kötelező mezőt ki kell tölteni!" });
+        if (!felhasznalo_id || !velemeny || velemeny.trim() === "") {
+            return res.status(400).json({ uzenet: "A felhasználó azonosító és a vélemény megadása kötelező!" });
         }
 
         const ujVelemeny = await velemenyekModel.postOneVelemeny(
             felhasznalo_id,
-            szerzo_nev,
-            velemeny
+            velemeny.trim()
         );
 
         return res.status(201).json({
@@ -36,6 +35,9 @@ const postEgyVelemeny = async (req, res) => {
         });
 
     } catch (error) {
+        if (error.message === "A felhasznalo nem található") {
+            return res.status(404).json({ uzenet: "A megadott felhasználó nem található!" });
+        }
         console.error("Hiba a vélemény feltöltésekor:", error)   ;
         return res.status(500).json({ uzenet: "Szerverhiba történt."});
     }
