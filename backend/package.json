@@ -1,5 +1,5 @@
 {
-  "name": "11.09-mcr-doga",
+  "name": "WebFit backend",
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
@@ -13,6 +13,7 @@
   "type": "commonjs",
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mysql2": "^3.26.0",
     "nodemon": "^3.1.14"

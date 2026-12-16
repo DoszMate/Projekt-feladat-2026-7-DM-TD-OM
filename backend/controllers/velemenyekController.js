@@ -1,8 +1,8 @@
 const velemenyekModel = require("../models/velemenyekModel");
 
-const getEgyVelemeny = async (req, res) => {
+const getMindVelemeny = async (req, res) => {
     try {
-        const velemeny = await velemenyekModel.getOneVelemeny(req.params.id);
+        const velemeny = await velemenyekModel.getAllVelemeny();
 
         if (!velemeny) {
             return res.status(404).json({ uzenet: "A vélemény nem található!" });
@@ -42,6 +42,6 @@ const postEgyVelemeny = async (req, res) => {
 };
 
 module.exports = {
-    getEgyVelemeny,
+    getMindVelemeny,
     postEgyVelemeny
 }

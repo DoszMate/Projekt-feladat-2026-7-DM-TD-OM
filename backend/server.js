@@ -1,10 +1,11 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const webFitRoute = require("./routes/webFitRoutes");
 const webFitSeed = require("./seed/webFitSeed");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT;
 
 app.use(express.json());
 app.use(cors());

@@ -1,23 +1,23 @@
 const webFitAdatbazis = require("../database/connectDb");
 
-// Egy vélemény lekérdezése
-async function getOneVelemeny (id) {
-    const sqlScriptGet = "SELECT * FROM velemenyek WHERE velemeny_id = ?";
+// Összes vélemény lekérdezése
+async function getAllVelemeny () {
+    const sqlScriptGet = "SELECT * FROM velemenyek ORDER BY velemeny_ideje DESC";
     
-    const [results] = await webFitAdatbazis.promise().query(sqlScriptGet, [id]);
+    const [results] = await webFitAdatbazis.execute(sqlScriptGet);
     
-    return results[0] || null;
+    return results;
 }
 
-async function postOneVelemeny (felhasznalo_id, szerzo_nev, velemeny) {
+async function postOneVelemeny (felhasznalo_id, velemeny) {
     const sqlScriptPost = "INSERT INTO velemenyek (felhasznalo_id, szerzo_nev, velemeny) VALUES (?, ?, ?)";
 
-    const [result] = await webFitAdatbazis.promise().query(sqlScriptPost, [felhasznalo_id, szerzo_nev, velemeny]);
+    const [result] = await webFitAdatbazis.execute(sqlScriptPost, [felhasznalo_id, szerzo_nev, velemeny]);
 
-    return result.affectedRows;
+    return result.insertId;
 }
 
 module.exports = {
-    getOneVelemeny,
+    getAllVelemeny,
     postOneVelemeny
 }

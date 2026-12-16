@@ -1,5 +1,18 @@
 const edzestervekModel = require("../models/edzestervekModel");
 
+// Publikus lista a webshop kínálatához
+const getMindEdzestervek = async (req, res) => {
+    try {
+        const lista = await edzestervekModel.getAllEdzestervek();
+        return res.status(200).json(lista);
+
+    } catch (error) {
+        console.error("Hiba a edzéstervek lekérdezésekor:", error);
+        return res.status(500).json({ uzenet: "Szerverhiba történt." });
+    }
+}
+
+// Egy konkrét edzésterv lekérdezése típus alapján
 const getEgyEdzesterv = async (req, res) => {
     try {
         const edzesterv = await edzestervekModel.getOneEdzesterv(req.params.id);
@@ -16,7 +29,7 @@ const getEgyEdzesterv = async (req, res) => {
     }
 }
 
-
 module.exports = {
+    getMindEdzestervek,
     getEgyEdzesterv
 }

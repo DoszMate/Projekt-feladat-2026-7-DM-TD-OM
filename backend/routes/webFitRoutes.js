@@ -8,17 +8,20 @@ const router = express.Router();
 
 // Vendégek táblához tartozó metódusok
 router.get("/vendegek/:id", vendegekController.getEgyVendeg);
+router.post("/vendegek/bejelentkezes", vendegekController.bejelentkezes);
 router.post("/vendegek/uj_vendeg", vendegekController.postEgyVendeg);
 router.put("/vendegek/modosit/:id", vendegekController.modifyEgyVendeg);
 
 // Edzestervek
-router.get("/edzestervek/:id", edzestervController.getEgyEdzesterv);
+router.get("/edzestervek/leirasa", edzestervController.getMindEdzestervek);
+router.get("/edzestervek/:tipus", edzestervController.getEgyEdzesterv);
 
 // Etrendek
-router.get("/etrendek/:id", etrendekController.getEgyEtrend);
+router.get("/etrendek/leirasa",etrendekController.getMindEtrend);
+router.get("/etrendek/:tipus", etrendekController.getEgyEtrend);
 
 // Velemenyek
-router.get("/velemeny/:id", velemenyekController.getEgyVelemeny);
+router.get("/velemeny/:tipus", velemenyekController.getEgyVelemeny);
 router.post("/velemeny/uj_velemeny", velemenyekController.postEgyVelemeny);
 
 // Csomagok_kapcs

@@ -45,7 +45,7 @@ CREATE TABLE `etrendek` (
   `pentek` text DEFAULT NULL,
   `szombat` text DEFAULT NULL,
   `vasarnap` text DEFAULT NULL,
-  `etren_leiras` varchar(100) NOT NULL
+  `etrend_leiras` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 CREATE TABLE `velemenyek` (

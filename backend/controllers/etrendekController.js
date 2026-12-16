@@ -1,5 +1,18 @@
 const etrendekModel = require("../models/etrendekModel");
 
+// Publikus lista a webshop kínálatához
+const getMindEtrend = async (req, res) => {
+    try {
+        const lista = await etrendekModel.getAllEtrend();
+        return res.status(200).json(lista);
+
+    } catch (error) {
+        console.error("Hiba a étrendek lekérdezésekor:", error);
+        return res.status(500).json({ uzenet: "Szerverhiba történt." });
+    }
+}
+
+// Egy konkrét étrend lekérdezése típus alapján
 const getEgyEtrend = async (req, res) => {
     try {
         const etrend = await etrendekModel.getOneEtrend(req.params.id);
@@ -17,5 +30,6 @@ const getEgyEtrend = async (req, res) => {
 }
 
 module.exports = {
+    getMindEtrend,
     getEgyEtrend
 }

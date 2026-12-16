@@ -2,20 +2,8 @@ const webFitAdatbazis = require("../database/connectDb");
 
 //Az SQL parancsok végrehajtása
 async function sqlLekerdezes(query, adatok = []) {
-
-    return new Promise((resolve, reject) => {
-
-        webFitAdatbazis.query(query, adatok, (err, result) => {
-
-            if (err) {
-                return reject(err);
-            }
-
-            resolve(result);
-        });
-
-    });
-
+    const [result] = await webFitAdatbazis.query(query, adatok);
+    return result;
 }
 
 async function webFitSeed() {
@@ -73,13 +61,14 @@ async function webFitSeed() {
             "Alsó:\n\nGuggolás\n4x10\n\nCombfeszítő\n4x12\n\nCombhajlító\n4x12",
             null,
             null,
-            null
+            null,
+            "Edzésterv férfiak részére hetente 2 napra"
         ]
     ];
 
     //Az edzestervek tábla feltöltése
     await sqlLekerdezes(
-        `INSERT INTO edzestervek (edzesterv_tipusa, hetfo, kedd, szerda, csutortok, pentek, szombat, vasarnap) VALUES ?`,
+        `INSERT INTO edzestervek (edzesterv_tipusa, hetfo, kedd, szerda, csutortok, pentek, szombat, vasarnap, edzes_terv_leiras) VALUES ?`,
         [edzestervek]
     );
 
@@ -95,13 +84,14 @@ async function webFitSeed() {
             "Reggeli:\n\nTejbegríz:\nHozzávalók:\ngríz,tej\nElkészítés:\nCsinálj meg a tejbegrízt\n\nEbéd:\n\nPaprikás krumpli:\nHozzávalók:\nLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the it to make dummy text for Letraset's.\nElkészítés:\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here.\n\nVacsora:\n\nMarha pörkölt:\nHozzávalók:\nLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the it to make dummy text for Letraset's.\nElkészítés:\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here.\n\nNasi:\nEgy tábla Milka",
             null,
             null,
-            null
+            null,
+            "Étrend férfiak részére egy héten 2 napra"
         ]
     ];
 
     //A etrendek tábla feltöltése
     await sqlLekerdezes(
-        `INSERT INTO etrendek (etrend_tipusa, hetfo, kedd, szerda, csutortok, pentek, szombat, vasarnap) VALUES ?`,
+        `INSERT INTO etrendek (etrend_tipusa, hetfo, kedd, szerda, csutortok, pentek, szombat, vasarnap, etren_leiras) VALUES ?`,
         [etrendek]
     );
 

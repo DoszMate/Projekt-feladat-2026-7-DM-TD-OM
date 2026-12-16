@@ -1,5 +1,6 @@
 const vendegekModel = require("../models/vendegekModel");
 
+// Ellenörzi hogy vannak-e vendégek
 const getEgyVendeg = async (req, res) => {
     try {
         const vendeg = await vendegekModel.getOneVendeg(req.params.id);
@@ -16,6 +17,7 @@ const getEgyVendeg = async (req, res) => {
     }
 }
 
+// Ellenörzi hogy helyes-e a bejelentkezés
 const bejelentkezes = async (req, res) => {
     try {
         const { email, jelszo } = req.body || {};
@@ -40,6 +42,7 @@ const bejelentkezes = async (req, res) => {
     }
 };
 
+// Az új vendég adatainak ellenörzése
 const postEgyVendeg = async (req,res) => {
     try {
         const { 
@@ -83,12 +86,17 @@ const postEgyVendeg = async (req,res) => {
         return res.status(201).json({ uzenet: "Sikeres regisztráció!", "feltöltött adatok": ujVendeg });
 
     } catch (error) {
+        if (error.code === "ER_DUP_ENTRY") {
+            return res.status(409).json({ uzenet: "Ez az email cím vagy felhasználónév már foglalt!" });
+        }
+
         console.error("Hiba az új vendég létrehozásakor: ", error);
         return res.status(500).json({ uzenet: "Szerverhiba történt a mentés során." });
     }
 
 }
 
+// Meglévő vendég adatainak módosítása
 const modifyEgyVendeg = async (req, res) => {
     try {
         const azon = req.params.id;
