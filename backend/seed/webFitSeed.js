@@ -125,7 +125,7 @@ async function webFitSeed() {
             20000,
             "27%",
             "fuggoben",
-            "nem készült",
+            "nem_keszult",
             felhasznaloId
         ]
     ];
@@ -142,7 +142,7 @@ async function webFitSeed() {
     const velemenyek = [
         [
             felhasznaloId,
-            "Zsolti",
+            "Zsolti123",
             "Kiváló edző sokat fejlődtem így, hogy nála edzek"
         ]
     ];

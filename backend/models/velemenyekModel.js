@@ -12,8 +12,8 @@ async function getAllVelemeny () {
 // Új vélemény felvitele
 async function postOneVelemeny (felhasznalo_id, velemeny) {
     const [users] = await webFitAdatbazis.execute(
-        "SELECT felhasznalonev FROM vendegek WHERE felhasznalo_id = ?",
-        [felhasznalo_id]
+        "SELECT felhasznalonev FROM vendegek WHERE felhasznalo_id = ?", 
+        [felhasznalo_id] 
     );
 
     if (users.length === 0) {

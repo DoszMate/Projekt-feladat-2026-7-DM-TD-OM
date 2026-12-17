@@ -4,6 +4,7 @@ const edzestervController = require("../controllers/edzestervekController");
 const etrendekController = require("../controllers/etrendekController");
 const velemenyekController = require("../controllers/velemenyekController");
 const csomagok_kapcsController = require("../controllers/csomagok_kapcsController");
+const rendelesekController = require("../controllers/rendelesekController");
 
 const router = express.Router();
 
@@ -26,7 +27,11 @@ router.get("/velemeny/mind", velemenyekController.getMindVelemeny);
 router.post("/velemeny/uj_velemeny", velemenyekController.postEgyVelemeny);
 
 // Csomagok_kapcs
+router.get("/csomagok", csomagok_kapcsController.getMindCsomagok);
 
 // Rendelesek
+router.get("/rendelesek/:id", rendelesekController.getEgyRendeles);
+router.post("/rendelesek/uj_rendeles", rendelesekController.postEgyRendeles);
+router.post("/rendelesek/szamlazz_webhook", rendelesekController.szamlazzWebhook);
 
 module.exports = router;

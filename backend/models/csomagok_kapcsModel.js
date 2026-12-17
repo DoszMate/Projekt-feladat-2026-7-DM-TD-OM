@@ -1,14 +1,14 @@
 const webFitAdatbazis = require("../database/connectDb");
 
-// Egy edzésterv részleteinek lekérdezése
-async function getOneEdzesterv (id) {
-    const sqlScriptGet = "SELECT * FROM vendegek WHERE felhasznalo_id = ?";
+// Összes csomag típusának és aktuális árának lekérdezése
+async function getAllCsomagok () {
+    const sqlScriptGet = "SELECT csomag_tipusa, aktualis_ar FROM csomagok_kapcs";
     
-    const [results] = await webFitAdatbazis.promise().query(sqlScriptGet, [id]);
+    const [results] = await webFitAdatbazis.execute(sqlScriptGet);
     
-    return results[0] || null;
+    return results;
 }
 
 module.exports = {
-    getOneEdzesterv
+    getAllCsomagok
 }

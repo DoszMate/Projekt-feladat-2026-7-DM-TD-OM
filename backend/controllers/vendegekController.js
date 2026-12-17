@@ -1,22 +1,5 @@
 const vendegekModel = require("../models/vendegekModel");
 
-// Ellenörzi hogy vannak-e vendégek
-const getEgyVendeg = async (req, res) => {
-    try {
-        const vendeg = await vendegekModel.getOneVendeg(req.params.id);
-
-        if (!vendeg) {
-            return res.status(404).json({ uzenet: "A vendég nem található!" });
-        }
-        
-        return res.status(200).json(vendeg);
-
-    } catch (error) {
-        console.error("Hiba a vendég lekérdezésekor:", error);
-        return res.status(500).json({ uzenet: "Szerverhiba történt." });
-    }
-}
-
 // Ellenörzi hogy helyes-e a bejelentkezés
 const bejelentkezes = async (req, res) => {
     try {
@@ -34,10 +17,27 @@ const bejelentkezes = async (req, res) => {
 
         return res.status(200).json({
             uzenet: "Sikeres bejelentkezés!",
-            adatok: felhasznalo // Ezt menti el az Angular AuthService-be (benne a felhasznalo_id-val)
+            adatok: felhasznalo
         });
     } catch (error) {
         console.error("Hiba bejelentkezéskor:", error);
+        return res.status(500).json({ uzenet: "Szerverhiba történt." });
+    }
+};
+
+// Ellenörzi hogy vannak-e vendégek
+const getEgyVendeg = async (req, res) => {
+    try {
+        const vendeg = await vendegekModel.getOneVendeg(req.params.id);
+
+        if (!vendeg) {
+            return res.status(404).json({ uzenet: "A vendég nem található!" });
+        }
+        
+        return res.status(200).json(vendeg);
+
+    } catch (error) {
+        console.error("Hiba a vendég lekérdezésekor:", error);
         return res.status(500).json({ uzenet: "Szerverhiba történt." });
     }
 };
@@ -83,7 +83,10 @@ const postEgyVendeg = async (req,res) => {
             adoszam || null
         );
 
-        return res.status(201).json({ uzenet: "Sikeres regisztráció!", "feltöltött adatok": ujVendeg });
+        return res.status(201).json({ 
+            uzenet: "Sikeres regisztráció!", 
+            adatok: ujVendeg 
+        });
 
     } catch (error) {
         if (error.code === "ER_DUP_ENTRY") {
@@ -93,8 +96,7 @@ const postEgyVendeg = async (req,res) => {
         console.error("Hiba az új vendég létrehozásakor: ", error);
         return res.status(500).json({ uzenet: "Szerverhiba történt a mentés során." });
     }
-
-}
+};
 
 // Meglévő vendég adatainak módosítása
 const modifyEgyVendeg = async (req, res) => {
@@ -149,8 +151,7 @@ const modifyEgyVendeg = async (req, res) => {
         console.error("Hiba a vendég adatainak módosításakor: ", error);
         return res.status(500).json({ uzenet: "Szerverhiba történt a módosítás során." });
     }
-
-}
+};
 
 module.exports = {
     getEgyVendeg,

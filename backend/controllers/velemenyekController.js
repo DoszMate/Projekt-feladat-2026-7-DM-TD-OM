@@ -1,5 +1,6 @@
 const velemenyekModel = require("../models/velemenyekModel");
 
+// Az összes vélemény lekérdezése
 const getMindVelemeny = async (req, res) => {
     try {
         const velemeny = await velemenyekModel.getAllVelemeny();
@@ -16,6 +17,7 @@ const getMindVelemeny = async (req, res) => {
     }
 };
 
+// Az új vélemény felvitele az adatbázisba
 const postEgyVelemeny = async (req, res) => {
     try {
         const { felhasznalo_id, velemeny } = req.body || {};

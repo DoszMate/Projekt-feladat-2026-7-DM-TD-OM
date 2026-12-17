@@ -1,22 +1,18 @@
-const csomag_kapcsModel = require("../models/edzestervekModel");
+const csomagok_kapcsModel = require("../models/csomagok_kapcsModel");
 
-const getEgyVendeg = async (req, res) => {
+// Az összes csomag megnevezése és aktuális árának lekérdezése
+const getMindCsomagok = async (req, res) => {
     try {
-        const vendeg = await vendegekModel.getOneVendeg(req.params.id);
-
-        if (!vendeg) {
-            return res.status(404).json({ uzenet: "A vendég nem található!" });
-        }
+        const csomagok = await csomagok_kapcsModel.getAllCsomagok();
         
-        return res.status(200).json(vendeg);
+        return res.status(200).json(csomagok);
 
     } catch (error) {
-        console.error("Hiba a vendég lekérdezésekor:", error);
+        console.error("Hiba a csomagok lekérdezésekor:", error);
         return res.status(500).json({ uzenet: "Szerverhiba történt." });
     }
-}
-
+};
 
 module.exports = {
-    getEgyVendeg
+    getMindCsomagok
 }

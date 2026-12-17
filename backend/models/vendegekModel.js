@@ -1,14 +1,5 @@
 const webFitAdatbazis = require("../database/connectDb");
 
-// Egy vendég adatainak lekérdezése
-async function getOneVendeg(id) {
-    const sqlScriptGet = "SELECT felhasznalonev, vezeteknev, keresztnev, email, jogkor, ir_szam, telepules, utca_hazszam, adoszam FROM vendegek WHERE felhasznalo_id = ?";
-    
-    const [results] = await webFitAdatbazis.execute(sqlScriptGet, [id]);
-    
-    return results[0] || null;
-}
-
 // Bejelentkezéshez felhasználó keresése email és jelszó alapján
 async function loginVendeg(email, jelszo) {
     const sqlScriptLogin = `SELECT felhasznalo_id, felhasznalonev, email FROM vendegek WHERE email = ? AND jelszo = ?`;
@@ -17,6 +8,14 @@ async function loginVendeg(email, jelszo) {
     return results[0] || null;
 }
 
+// Egy vendég adatainak lekérdezése
+async function getOneVendeg(id) {
+    const sqlScriptGet = "SELECT felhasznalonev, vezeteknev, keresztnev, email, jogkor, ir_szam, telepules, utca_hazszam, adoszam FROM vendegek WHERE felhasznalo_id = ?";
+    
+    const [results] = await webFitAdatbazis.execute(sqlScriptGet, [id]);
+    
+    return results[0] || null;
+}
 
 // Egy új vendég adatainak feltöltése
 async function postOneVendeg(felhasznalonev, vezeteknev, keresztnev, email, jelszo, jogkor, ir_szam, telepules, utca_hazszam,  adoszam) {
@@ -41,7 +40,6 @@ async function postOneVendeg(felhasznalonev, vezeteknev, keresztnev, email, jels
         vezeteknev,
         keresztnev,
         email,
-        jelszo,
         jogkor,
         ir_szam,
         telepules,
